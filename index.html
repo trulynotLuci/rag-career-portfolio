@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('rg-theme')||'light';document.documentElement.dataset.accent=localStorage.getItem('rg-accent')||'lime';}catch(e){document.documentElement.dataset.theme='light';document.documentElement.dataset.accent='lime';}</script>
+<title>Robin Ace C. Golez: Career Portfolio</title>
+<meta name="description" content="Career portfolio: summary, mission, biography, resume, skills, accomplishments, work samples, and credentials.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#101012; --paper:#f4f4f0; --panel:#ffffff; --line:#dcdcd2; --line-d:#2a2a2e;
+  --muted:#6d6d66; --bodycol:#3a3a36; --accent:#c8f031; --accent-ink:#101012; --danger:#ff5c39;
+  --dark:#101012; --dark-2:#161618; --dark-line:#2b2b2f; --dark-muted:#9a9a92;
+  --sans:"Inter",system-ui,sans-serif; --disp:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+/* accent colour choices (html[data-accent]) */
+html[data-accent="cyan"]{--accent:#22d3ee;--accent-ink:#04222b}
+html[data-accent="blue"]{--accent:#6aa6ff;--accent-ink:#071631}
+html[data-accent="violet"]{--accent:#a78bfa;--accent-ink:#1b1035}
+html[data-accent="orange"]{--accent:#ff8a3d;--accent-ink:#2a1200}
+html[data-accent="pink"]{--accent:#ff6b9d;--accent-ink:#2b0a16}
+/* dark mode (html[data-theme="dark"]) */
+html[data-theme="dark"]{
+  --ink:#f0f0e8; --paper:#121214; --panel:#1a1a1e; --line:#2c2c31; --line-d:#3a3a40;
+  --muted:#9d9d94; --bodycol:#deded4; --dark:#0a0a0b; --dark-2:#141416; --dark-line:#232327; --dark-muted:#a3a39b;
+  color-scheme:dark;
+}
+html[data-theme="dark"] body{background:var(--paper)}
+html[data-theme="dark"] .snum{background:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .tag:hover,html[data-theme="dark"] .viewbtn:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+html[data-theme="dark"] .lb-open-ext{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+html[data-theme="dark"] .lb-open-ext:hover{background:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .btn.ghost:hover{border-color:var(--accent)}
+html[data-theme="dark"] .kind.video{background:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .credrow:hover{background:color-mix(in srgb,var(--accent) 20%,var(--panel))}
+html[data-theme="dark"] .credrow .ci.pdf{background:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .credrow .ci.img{background:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .kind.link{background:var(--accent);color:var(--accent-ink)}
+html[data-theme="dark"] .bar i{background:repeating-linear-gradient(45deg,var(--ink) 0 8px,#5a5a52 8px 16px)}
+html[data-theme="dark"] .techgroup h4{color:var(--accent)}
+html[data-theme="dark"] .lb-body{background:#26262a}
+html[data-theme="dark"] .dropzone.over{color:var(--accent-ink)}
+html[data-theme="dark"] .dropzone.over .dz-s{color:var(--accent-ink)}
+/* theme controls in header */
+.themebar{display:flex;align-items:center;gap:10px}
+.swatches{display:flex;align-items:center;gap:6px}
+.sw{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0;transition:transform .2s,border-color .2s}
+.sw:hover{transform:scale(1.2)}
+.sw[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+#themeToggle{font-family:var(--mono);font-size:11px;letter-spacing:.08em;padding:9px 13px;border:1px solid var(--dark-line);background:transparent;color:var(--dark-muted);cursor:pointer;transition:.25s;white-space:nowrap}
+#themeToggle:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:1180px){.status{display:none}.logo small{display:none}}
+@media(max-width:760px){.swatches{display:none}.status{display:none}}
+.ghlink{color:var(--accent);text-decoration:none;font-weight:700}
+.ghlink:hover{text-decoration:underline}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit}
+img{max-width:100%}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.02em}
+p{margin:0 0 1em}
+
+/* scroll progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:200;transition:width .1s linear}
+
+/* ============ HEADER ============ */
+header.top{position:sticky;top:0;z-index:100;background:rgba(16,16,18,.94);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid var(--dark-line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-family:var(--mono);font-size:14px;font-weight:700;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo .sq{width:10px;height:10px;background:var(--accent);display:inline-block;animation:blink 2.4s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.logo small{color:var(--dark-muted);font-weight:400}
+nav.main{display:none;gap:20px}
+nav.main a{white-space:nowrap}
+nav.main a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none;color:var(--dark-muted);transition:color .2s}
+nav.main a:hover{color:var(--accent)}
+@media(min-width:1020px){nav.main{display:flex}}
+.status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--dark-muted);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+@media(max-width:640px){.status span{display:none}}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);position:relative;overflow:hidden;transition:color .3s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--accent);transform:translateY(101%);transition:transform .35s var(--ease)}
+.btn:hover{color:var(--accent-ink)} .btn:hover::before{transform:translateY(0)}
+.btn>*{position:relative;z-index:1}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.btn.sm{padding:9px 16px;font-size:12px}
+
+/* ============ HERO ============ */
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--dark-line)}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--dark-line) 1px,transparent 1px),linear-gradient(90deg,var(--dark-line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 75%);
+  animation:gridmove 14s linear infinite}
+@keyframes gridmove{to{background-position:0 64px,0 0}}
+#glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(200,240,49,.13),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%;transition:opacity .4s}
+.hero-in{position:relative;padding:84px 0 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--accent);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";height:1px;width:64px;background:var(--accent)}
+.hero h1{font-size:clamp(3rem,9vw,7.2rem);line-height:.95;font-weight:700;margin:22px 0 8px;text-transform:uppercase}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px #fff}
+.hero h1 .dot{color:var(--accent)}
+.typeline{font-family:var(--mono);font-size:clamp(1rem,2.4vw,1.35rem);color:var(--dark-muted);min-height:1.6em}
+.typeline b{color:#fff;font-weight:500}
+.caret{display:inline-block;width:10px;height:1.05em;background:var(--accent);vertical-align:-.15em;margin-left:3px;animation:blink 1s steps(1) infinite}
+.hero p.lede{max-width:36em;color:#c9c9c2;font-size:1.08rem;margin:18px 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px}
+.hero-cta .btn{border-color:#fff}
+.hero-cta .btn.ghost{color:#fff}
+.hero-cta .btn.ghost:hover{color:var(--accent-ink)}
+/* hero stats strip */
+.hstats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--dark-line);border-left:1px solid var(--dark-line)}
+@media(min-width:820px){.hstats{grid-template-columns:repeat(4,1fr)}}
+.hstat{border-right:1px solid var(--dark-line);border-bottom:1px solid var(--dark-line);padding:22px;transition:background .3s}
+.hstat:hover{background:var(--dark-2)}
+.hstat .n{font-family:var(--disp);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1}
+.hstat .n em{font-style:normal;color:var(--accent)}
+.hstat .l{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dark-muted);text-transform:uppercase;margin-top:8px}
+/* corner crosses */
+.cx{position:absolute;font-family:var(--mono);color:#45454a;font-size:18px;pointer-events:none}
+
+/* ticker */
+.ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;padding:10px 0;border-bottom:1px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 26s linear infinite;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
+.ticker-track span{padding:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ============ LAYOUT / SIDEBAR ============ */
+.layout{display:grid;gap:0;max-width:1240px;margin:0 auto;padding:0 24px}
+@media(min-width:1020px){.layout{grid-template-columns:230px 1fr;padding:0 24px}}
+.side{display:none}
+@media(min-width:1020px){
+  .side{display:block;position:sticky;top:64px;align-self:start;height:fit-content;padding:44px 28px 44px 0;border-right:1px solid var(--line)}
+  .side .slab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:16px}
+  .side a{display:flex;gap:12px;align-items:baseline;padding:12px 0;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--muted);border-bottom:1px dashed var(--line);transition:color .2s,padding-left .25s var(--ease)}
+  .side a i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--muted)}
+  .side a:hover{color:var(--ink);padding-left:6px}
+  .side a.on{color:var(--ink);font-weight:700}
+  .side a.on i{color:var(--ink);background:var(--accent);padding:1px 6px}
+  .side .snote{margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.7}
+}
+main{min-width:0}
+@media(min-width:1020px){main{padding-left:44px}}
+section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
+.shead{display:flex;align-items:flex-start;gap:20px;margin-bottom:46px}
+.snum{font-family:var(--mono);font-weight:700;font-size:13px;background:var(--ink);color:var(--accent);padding:6px 10px;flex:none;margin-top:10px}
+.shead h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.05;text-transform:uppercase;font-weight:700}
+.shead .sub{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+.shead .rule{flex:1;height:1px;background:var(--line);margin-top:26px;min-width:20px}
+@media(max-width:560px){.shead .rule{display:none}}
+
+/* reveal animation */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ============ 01 SUMMARY ============ */
+.bigstatement{font-family:var(--disp);font-size:clamp(1.45rem,3.2vw,2.3rem);line-height:1.45;font-weight:600;max-width:26em}
+.bigstatement mark{background:var(--accent);padding:0 .12em}
+.metrics{display:grid;gap:0;margin-top:40px;border:1px solid var(--line);background:var(--panel)}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(3,1fr)}}
+.metric{padding:30px;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.metric{border-bottom:0;border-right:1px solid var(--line)} .metric:last-child{border-right:0}}
+.metric .mv{font-family:var(--disp);font-size:2.2rem;font-weight:700;line-height:1}
+.metric .mv em{font-style:normal;color:var(--danger)}
+.metric p{font-size:14.5px;color:var(--muted);margin:10px 0 0}
+.sumcols{display:grid;gap:32px;margin-top:36px;align-items:start}
+@media(min-width:820px){.sumcols{grid-template-columns:1.3fr .7fr}}
+
+/* spec table */
+.spec{background:var(--panel);border:1px solid var(--line);align-self:start;height:auto}
+.spec .srow{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--line)}
+.spec .srow:last-child{border-bottom:0}
+.spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:16px 18px;border-right:1px dashed var(--line);display:flex;align-items:center}
+.spec dd{margin:0;padding:16px 18px;font-weight:600;font-size:15px}
+dl.spec{margin:0}
+
+/* ============ 02 MISSION (dark) ============ */
+.mission{background:var(--dark);color:#fff;margin:0 -24px;padding-left:24px;padding-right:24px;position:relative;overflow:hidden}
+@media(min-width:1020px){.mission{margin:0;padding-left:44px;padding-right:44px}}
+.mission::after{content:"◈";position:absolute;right:-30px;top:-60px;font-size:280px;color:transparent;-webkit-text-stroke:1px var(--dark-line);pointer-events:none;line-height:1}
+.mission .snum{background:var(--accent);color:var(--accent-ink)}
+.mission .sub{color:var(--dark-muted)}
+.mission .rule{background:var(--dark-line)}
+.mquote{font-family:var(--disp);font-size:clamp(1.5rem,3.6vw,2.5rem);line-height:1.28;font-weight:600;max-width:22em;position:relative;z-index:1}
+.mquote em{font-style:normal;color:var(--accent)}
+.values{display:grid;gap:0;margin-top:42px;border:1px solid var(--dark-line);position:relative;z-index:1}
+@media(min-width:760px){.values{grid-template-columns:repeat(2,1fr)}}
+.value{padding:30px;border-bottom:1px solid var(--dark-line);transition:background .3s}
+@media(min-width:760px){.value{border-bottom:0;border-right:1px solid var(--dark-line)} .value:last-child{border-right:0}}
+.value:hover{background:var(--dark-2)}
+.value .vi{font-family:var(--mono);color:var(--accent);font-size:12px;letter-spacing:.15em}
+.value b{display:block;font-family:var(--disp);font-size:1.15rem;margin:10px 0 8px}
+.value p{color:var(--dark-muted);font-size:14.5px;margin:0}
+
+/* ============ 03 BIO ============ */
+.biogrid{display:grid;gap:32px;align-items:start}
+@media(min-width:900px){.biogrid{grid-template-columns:1.25fr .75fr}.biogrid .spec{position:sticky;top:88px}}
+.timeline{border-left:1px solid var(--ink);margin-left:6px;padding-left:28px;display:grid;gap:30px}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-34px;top:7px;width:11px;height:11px;background:var(--paper);border:2px solid var(--accent);transition:background .3s}
+.job:hover::before{background:var(--accent)}
+.job .when{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.job h3{font-size:1.25rem;margin:3px 0 2px}
+.job .where{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:700}
+.job ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--bodycol)}
+.job li{margin:7px 0;max-width:36em}
+.job li::marker{color:var(--accent)}
+
+/* ============ 04 RESUME ============ */
+.resgrid{display:grid;gap:32px;align-items:start}
+@media(min-width:900px){.resgrid{grid-template-columns:1.55fr .85fr}}
+.sidebox{border:1px solid var(--line);background:var(--panel);margin-bottom:16px}
+.sidebox h3{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.sidebox h3 span{color:var(--muted)}
+.sidebox .body{padding:22px 24px;font-size:15px}
+.sidebox ul{margin:0;padding-left:18px}
+.sidebox li{margin:8px 0}
+.contact-line{font-family:var(--mono);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.contact-line:last-child{border-bottom:0}
+.contact-line span:first-child{color:var(--muted)}
+
+/* ============ 05 SKILLS ============ */
+.skgrid{display:grid;gap:36px}
+@media(min-width:900px){.skgrid{grid-template-columns:1fr 1fr}}
+.skill{margin-bottom:26px}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;margin-bottom:8px}
+.skill-top output{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.bar{height:10px;border:1px solid var(--ink);background:var(--panel);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--ink) 0 8px,#333 8px 16px);transition:width 1.2s var(--ease)}
+body.inview-done .bar i{width:var(--w)}
+.skill:hover .bar i{background:repeating-linear-gradient(45deg,var(--accent) 0 8px,color-mix(in srgb,var(--accent) 68%,#000) 8px 16px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{font-family:var(--mono);font-size:12.5px;font-weight:500;border:1px solid var(--line);background:var(--panel);padding:8px 14px;transition:all .25s var(--ease);cursor:default}
+.tag:hover{background:var(--ink);color:var(--accent);transform:translateY(-2px);border-color:var(--ink)}
+.toolrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.toolrow:last-child{border-bottom:0}
+.toolrow .lvl{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.techbox{margin-top:16px}
+.techgrid{display:grid;gap:0}
+@media(min-width:800px){.techgrid{grid-template-columns:1fr 1fr}}
+.techgroup{padding:24px 26px;border-bottom:1px dashed var(--line)}
+.techgroup:nth-child(odd){border-right:1px dashed var(--line)}
+.techgroup h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 62%,#000);margin-bottom:10px}
+.techgroup ul{margin:0;padding-left:16px;font-size:14px;line-height:1.7}
+.techgroup li{margin:9px 0}
+.techgroup li b{font-weight:700}
+.techgroup ul.indent{margin-left:18px;border-left:2px solid var(--line);padding-left:14px;margin-top:2px;margin-bottom:8px}
+.techgroup ul.indent li{color:var(--muted);font-family:var(--mono);font-size:12.5px;margin:3px 0}
+
+/* ============ 06 ACCOMPLISHMENTS ============ */
+.accgrid{display:grid;gap:16px}
+@media(min-width:760px){.accgrid{grid-template-columns:1fr 1fr}}
+.acc{border:1px solid var(--line);background:var(--panel);padding:32px;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+.acc:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:6px 6px 0 var(--accent)}
+.acc .ai{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.15em}
+.acc h3{font-size:1.2rem;margin:12px 0 8px}
+.acc p{font-size:15px;color:var(--bodycol);margin:0}
+.acc .metric2{font-family:var(--mono);font-weight:700;font-size:13px;margin-top:16px;display:inline-block;background:var(--accent);padding:5px 12px}
+
+.aichips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.aitool{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);padding:6px 12px 6px 7px;font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink)}
+.aicon{width:26px;height:26px;flex:none;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.aicon img{width:16px;height:16px;display:block}
+.ti{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px;margin-right:5px;vertical-align:-4px;line-height:0}
+.ti img{width:14px;height:14px;display:block;object-fit:contain}
+/* ============ 07 WORK SAMPLES ============ */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.fbtn{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.06em;border:1px solid var(--line);background:var(--panel);padding:10px 18px;cursor:pointer;transition:all .25s;color:var(--ink)}
+.fbtn:hover{border-color:var(--ink)}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+.dropzone{border:2px dashed var(--line);background:var(--panel);padding:34px 24px;text-align:center;margin-bottom:28px;transition:all .25s;cursor:pointer}
+.dropzone:hover{border-color:var(--ink)}
+.dropzone.over{border-color:var(--ink);background:var(--accent);transform:scale(1.01)}
+.dropzone .dz-t{font-family:var(--disp);font-weight:700;font-size:1.15rem}
+.dropzone .dz-s{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;margin-top:8px;line-height:1.8}
+.dropzone.over .dz-s{color:var(--ink)}
+.dz-note{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:-18px 0 26px;line-height:1.7}
+.samples{display:grid;gap:18px}
+@media(min-width:640px){.samples{grid-template-columns:1fr 1fr}}
+@media(min-width:1180px){.samples{grid-template-columns:1fr 1fr 1fr}}
+.sample{border:1px solid var(--line);background:var(--panel);text-align:left;padding:0;cursor:pointer;font-family:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s;opacity:1}
+.sample:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:7px 7px 0 var(--accent)}
+.sample.hide{display:none}
+.sample.new{border-color:var(--danger)}
+.thumb{height:180px;position:relative;overflow:hidden;background:var(--dark);flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.thumb img.pdfprev{object-position:top center}
+.sample:hover .thumb img{transform:scale(1.07)}
+/* previews stay clean: no colour wash over the document image */
+
+
+.kind{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:5px 10px;background:var(--accent);color:var(--accent-ink);z-index:2}
+.kind.pdf{background:var(--accent);color:var(--accent-ink)}.kind.link{background:var(--accent);color:var(--accent-ink)}.kind.video{background:var(--accent);color:var(--accent-ink)}
+.docprev{position:absolute;inset:0;padding:44px 22px 18px;color:#fff}
+.docprev .dl{height:9px;background:rgba(255,255,255,.28);margin-bottom:9px}
+.docprev .dl.a{width:88%}.docprev .dl.b{width:64%}.docprev .dl.c{width:76%}.docprev .dl.d{width:45%}
+.linkprev{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent);font-family:var(--mono);font-size:13px;letter-spacing:.08em;padding:20px;text-align:center;word-break:break-all}
+.thumb .arrow{position:absolute;right:12px;bottom:12px;width:34px;height:34px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;transform:translate(6px,6px);opacity:0;transition:all .3s var(--ease);z-index:2}
+.sample:hover .thumb .arrow{opacity:1;transform:none}
+.smeta{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.smeta .cat{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.smeta h3{font-size:1.08rem;line-height:1.3}
+.smeta p{font-size:14px;color:var(--muted);margin:0;flex:1}
+.smeta .yr{font-family:var(--mono);font-size:11.5px;font-weight:700}
+.empty{border:1px dashed var(--line);padding:36px;text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted);grid-column:1/-1}
+
+/* ============ 08 CREDENTIALS ============ */
+.cred{border:1px solid var(--line);background:var(--panel)}
+.credrow{display:grid;grid-template-columns:52px 1fr auto;gap:20px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line);transition:background .25s}
+.credrow:last-child{border-bottom:0}
+.credrow:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.credrow .ci{width:52px;height:52px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:12px;background:var(--paper);flex:none;text-align:center;line-height:1.3}
+.credrow .ci.pdf{background:var(--accent);color:var(--accent-ink)}.credrow .ci.img{background:var(--accent);color:var(--accent-ink)}.credrow .ci.link{background:var(--accent);color:var(--accent-ink)}
+.credrow.hasthumb{grid-template-columns:118px 1fr auto}
+.credrow .cthumb{width:118px;height:80px;object-fit:cover;object-position:top center;border:1px solid var(--line-d);background:var(--paper);display:block;box-shadow:3px 3px 0 var(--accent)}
+.credrow h3{font-size:1.02rem}
+.credrow p{font-size:13.5px;color:var(--muted);margin:2px 0 0;font-family:var(--mono)}
+.viewbtn{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;border:1px solid var(--ink);background:var(--panel);padding:10px 16px;cursor:pointer;transition:all .25s;flex:none}
+.viewbtn:hover{background:var(--ink);color:var(--accent)}
+@media(max-width:560px){.credrow{grid-template-columns:44px 1fr}.credrow.hasthumb{grid-template-columns:84px 1fr}.credrow .cthumb{width:84px;height:60px}.credrow .viewbtn{grid-column:2;justify-self:start}}
+
+/* footer */
+footer{background:var(--dark);color:var(--dark-muted);padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+footer .fname{font-family:var(--disp);font-size:clamp(1.8rem,5vw,3rem);font-weight:700;color:#fff;text-transform:uppercase;line-height:1}
+footer .fmono{font-family:var(--mono);font-size:12px;line-height:2}
+#toTop{font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid var(--dark-line);background:transparent;color:#fff;padding:12px 18px;cursor:pointer;transition:all .25s}
+#toTop:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+
+/* ============ LIGHTBOX ============ */
+.lb{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb-bg{position:absolute;inset:0;background:rgba(10,10,12,.88);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.lb.open .lb-bg{opacity:1}
+.lb-card{position:relative;background:var(--panel);border:1px solid var(--ink);box-shadow:10px 10px 0 var(--accent);width:min(920px,100%);max-height:90vh;display:flex;flex-direction:column;transform:translateY(24px) scale(.98);opacity:0;transition:all .4s var(--ease)}
+.lb.open .lb-card{transform:none;opacity:1}
+.lb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.lb-head .lt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lb-head h3{font-size:1.1rem;margin-top:2px}
+.lb-close{width:38px;height:38px;flex:none;border:1px solid var(--ink);background:var(--panel);font-size:18px;cursor:pointer;transition:all .2s}
+.lb-close:hover{background:var(--danger);color:#fff;border-color:var(--danger)}
+.lb-body{overflow:auto;background:#e9e9e2;min-height:200px;display:flex;align-items:center;justify-content:center}
+.lb-body img{max-width:100%;max-height:74vh;object-fit:contain}
+.lb-body iframe{width:100%;height:64vh;border:0;background:#fff}
+.lb-body video{max-width:100%;max-height:62vh}
+.lb-foot{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.lb-foot p{font-size:14px;color:var(--muted);margin:0;max-width:34em}
+.lb-open-ext{font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid var(--ink);padding:11px 18px;text-decoration:none;background:var(--ink);color:var(--accent);flex:none;transition:all .25s}
+.lb-open-ext:hover{background:var(--accent);color:var(--accent-ink)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .bar i{width:var(--w)}
+}
+
+/* ============ ADMIN (owner only) ============ */
+.admin-only{display:none!important}
+body.admin-on .admin-only{display:inline-flex!important}
+body.admin-on p.admin-only,body.admin-on div.admin-only{display:block!important}
+.admin-add{font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:12px 20px;border:1px dashed var(--cyan,#22d3ee);color:var(--cyan,#22d3ee);background:rgba(34,211,238,.06);cursor:pointer;margin-top:18px;transition:.25s}
+.admin-add:hover{background:rgba(34,211,238,.18);transform:translateY(-2px)}
+.admin-hint{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px;max-width:640px}
+#adminLock{position:fixed;right:10px;bottom:10px;z-index:60;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #2b3a4a;background:#0b1118;color:#5b7186;cursor:pointer;opacity:.16;font-size:0;line-height:1;transition:.25s}
+#adminLock::after{content:"⚙";font-size:14px}
+#adminLock:hover,#adminLock:focus-visible{opacity:1;width:auto;height:auto;padding:8px 12px;border-radius:999px;font-size:11px;font-family:var(--mono);letter-spacing:.1em;border-color:var(--accent);color:var(--accent)}
+#adminLock:hover::after,#adminLock:focus-visible::after{content:none}
+body.admin-on #adminLock{opacity:1;width:auto;height:auto;padding:8px 12px;border-radius:999px;font-size:11px;font-family:var(--mono);letter-spacing:.1em;border-color:var(--accent);color:var(--accent)}
+body.admin-on #adminLock::after{content:none}
+.admin-card{max-width:560px}
+.afield{margin-bottom:16px}
+.afield label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:7px}
+.afield input[type=text],.afield input[type=url],.afield input[type=password],.afield textarea{width:100%;background:#0b1118;border:1px solid #22303f;color:#e8f0f6;padding:11px 12px;font-family:var(--mono);font-size:13px;box-sizing:border-box}
+.afield textarea{min-height:84px;resize:vertical}
+.afield input[type=file]{color:var(--muted);font-family:var(--mono);font-size:12px;width:100%}
+.afield input:focus,.afield textarea:focus{outline:none;border-color:#22d3ee}
+.admin-msg{font-family:var(--mono);font-size:12px;color:#f87171;min-height:16px;margin:6px 0 12px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.delbtn{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:7px 10px;border:1px solid #5b2b2b;background:transparent;color:#f87171;cursor:pointer;margin-left:8px}
+.delbtn:hover{background:rgba(248,113,113,.12)}
+.acctag{display:inline-block;margin-top:12px}
+.emptyadm{border:1px dashed #26384a;padding:26px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+/* ============ PRINT ============ */
+@media print{
+  header.top,#progress,.ticker,.side,.dropzone,.dz-note,.filters,#toTop,.hero-cta,.viewbtn,.lb,#adminLock,.admin-only{display:none!important}
+  body{background:#fff;font-size:13px}
+  .hero{background:#fff;color:#000;border-bottom:2px solid #000}
+  .hero::before,#glow{display:none}
+  .hero h1 .out{-webkit-text-stroke:0;color:#000}
+  .mission{background:#fff;color:#000;border:1px solid #000}
+  .mission .snum{background:#000}
+  .mquote em{color:#000;text-decoration:underline}
+  section{padding:36px 0;break-inside:avoid}
+  .rv{opacity:1;transform:none}
+  .bar i{width:var(--w)!important}
+  .thumb{height:110px}
+  .layout{grid-template-columns:1fr}
+  main{padding-left:0}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#top"><span class="sq"></span>R.A.G</a>
+    <nav class="main" aria-label="Portfolio sections">
+      <a href="#summary">01 SUMMARY</a><a href="#mission">02 MISSION</a><a href="#bio">03 BIO</a>
+      <a href="#resume">04 RESUME</a><a href="#skills">05 SKILLS</a><a href="#samples">07 SAMPLES</a><a href="#credentials">08 DOCS</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:16px">
+      <span class="status"><i></i><span>OJT · TECH SUPPORT</span></span>
+      <div class="themebar">
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button type="button" class="sw" data-accent-val="lime" aria-label="Lime" aria-pressed="true" style="background:#c8f031"></button>
+          <button type="button" class="sw" data-accent-val="cyan" aria-label="Cyan" aria-pressed="false" style="background:#22d3ee"></button>
+          <button type="button" class="sw" data-accent-val="blue" aria-label="Blue" aria-pressed="false" style="background:#6aa6ff"></button>
+          <button type="button" class="sw" data-accent-val="violet" aria-label="Violet" aria-pressed="false" style="background:#a78bfa"></button>
+          <button type="button" class="sw" data-accent-val="orange" aria-label="Orange" aria-pressed="false" style="background:#ff8a3d"></button>
+          <button type="button" class="sw" data-accent-val="pink" aria-label="Pink" aria-pressed="false" style="background:#ff6b9d"></button>
+        </div>
+        <button type="button" id="themeToggle" aria-label="Toggle dark mode">☾ DARK</button>
+      </div>
+      <button class="btn sm" onclick="window.print()"><span>⎙ PRINT / PDF</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero" id="top">
+  <div id="glow"></div>
+  <span class="cx" style="top:18px;left:18px">+</span><span class="cx" style="top:18px;right:18px">+</span>
+  <div class="wrap hero-in">
+    <p class="kicker rv in">// CAREER PORTFOLIO · 2026</p>
+    <h1>Robin Ace<br><span class="out">Golez</span><span class="dot">_</span></h1>
+    <p class="typeline">&gt; <b id="typed">Computer Engineering student</b><span class="caret"></span></p>
+    <p class="lede">Computer Engineering student at EARIST, currently gaining hands-on experience through OJT in tech support. My proof so far is my TESDA certifications, published papers, and school research below. Click any sample or credential to view it.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#samples"><span>VIEW WORK SAMPLES →</span></a>
+      <a class="btn ghost" href="#credentials"><span>VIEW DOCUMENTS ↓</span></a>
+      <a class="btn ghost" href="https://github.com/trulynotLuci" target="_blank" rel="noopener"><span>◉ GITHUB ↗</span></a>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="n"><span data-count="2">0</span><em>×</em></div><div class="l">TESDA NC II certifications</div></div>
+      <div class="hstat"><div class="n"><span data-count="2">0</span><em>×</em></div><div class="l">Published journal papers</div></div>
+      <div class="hstat"><div class="n"><span data-count="8">0</span><em>/08</em></div><div class="l">Portfolio sections</div></div>
+      <div class="hstat"><div class="n"><span data-count="100">0</span><em>%</em></div><div class="l">Documents attached</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ticker -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- ================= LAYOUT ================= -->
+<div class="layout">
+  <aside class="side">
+    <p class="slab">INDEX</p>
+    <nav id="sideNav">
+      <a href="#summary"><i>01</i>Career Summary</a>
+      <a href="#mission"><i>02</i>Mission Statement</a>
+      <a href="#bio"><i>03</i>Biography</a>
+      <a href="#resume"><i>04</i>Resume</a>
+      <a href="#skills"><i>05</i>Marketable Skills</a>
+      <a href="#accomplishments"><i>06</i>Accomplishments</a>
+      <a href="#samples"><i>07</i>Work Samples</a>
+      <a href="#credentials"><i>08</i>Credentials</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- 01 SUMMARY -->
+    <section id="summary">
+      <div class="shead rv"><span class="snum">01</span><div><h2>Career<br>Summary</h2><p class="sub">// who I am, in 10 seconds</p></div><span class="rule"></span></div>
+      <p class="bigstatement rv">I am a <mark>Computer Engineering student</mark> with TESDA NC II certifications in Computer Systems Servicing and Gas Metal Arc Welding. What I value first is honesty. If I cannot do a task yet, I will not force it or pretend I can. I will say so honestly, learn what is needed, and finish it properly. I am now gaining practical experience through OJT in a tech support role, and I aim to apply my background in computer systems, networking, programming, and troubleshooting.</p>
+      <div class="metrics rv d1">
+        <div class="metric"><div class="mv">2<em>×</em></div><p><b>TESDA NC II:</b> Computer Systems Servicing · Gas Metal Arc Welding (GMAW).</p></div>
+        <div class="metric"><div class="mv">2<em>×</em></div><p><b>Published papers (2026):</b> two IJRSI journal papers. See Work Samples.</p></div>
+        <div class="metric"><div class="mv">OJT</div><p><b>Tech Support:</b> database work, answering calls, directories, and Excel files.</p></div>
+      </div>
+      <div class="sumcols">
+        <div class="rv d1">
+          <p>I am eager to learn, adaptable, and willing to take on new challenges in a professional environment. With a basic background in computer systems, networking, programming, and troubleshooting, I aim to apply my knowledge while developing valuable industry experience and contributing positively to the organization.</p>
+          <p>This portfolio collects my resume, skills, accomplishments, work samples, and official documents in one place, so an employer can check everything in a few minutes.</p>
+        </div>
+        <dl class="spec rv d2">
+          <div class="srow"><dt>Field</dt><dd>Computer Engineering</dd></div>
+          <div class="srow"><dt>Location</dt><dd>Brgy. Tatalon, Quezon City · 1113</dd></div>
+          <div class="srow"><dt>Contact</dt><dd>acegolez03@gmail.com<br>+63 910 005 2108</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 MISSION -->
+    <section class="mission" id="mission">
+      <div class="shead rv"><span class="snum">02</span><div><h2 style="color:#fff">Mission<br>Statement</h2><p class="sub">// what I work for</p></div><span class="rule"></span></div>
+      <blockquote class="mquote rv">“To gain practical experience and develop my skills by learning through real job responsibilities, improving my knowledge, work habits, and overall professional growth in a meaningful and hands-on environment.”</blockquote>
+      <div class="values">
+                <div class="value rv d2"><span class="vi">VALUE_01</span><b>Integrity</b><p>I submit my own work, tell the truth about deadlines, and fix mistakes openly.</p></div>
+        <div class="value rv d3"><span class="vi">VALUE_02</span><b>Reliability</b><p>If I say I will finish by Friday, it is finished by Friday. If there is a problem, I warn you before the deadline, not after.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 BIOGRAPHY -->
+    <section id="bio">
+      <div class="shead rv"><span class="snum">03</span><div><h2>Brief<br>Biography</h2><p class="sub">// the person behind the work</p></div><span class="rule"></span></div>
+      <div class="biogrid">
+        <div class="rv d1">
+          <p>I grew up in Brgy. Tatalon, Quezon City, and my path into computers started with video games. Playing them made me curious about what happens behind the screen, how games are built and how they run. That curiosity led me to Computer Engineering at EARIST (Eulogio “Amang” Rodriguez Institute of Science and Technology), where I have studied since 2023.</p>
+          <p>What I enjoy most is building something and figuring out how it works, setting up and fixing computers, experimenting with IoT devices, and trying to make games of my own. That is the kind of hands-on work I like: take something apart in my head, put it together, and make it run. Along the way I earned TESDA NC II certifications in Computer Systems Servicing and Gas Metal Arc Welding (GMAW), and I am now gaining practical experience through OJT in tech support. What I value first is honesty. If I cannot do a task yet, I will not force it or pretend I can. I will say so honestly, learn what I need, and ask for guidance when needed. I am moving toward a career in networking. I want to become a network engineer and learn how devices connect and communicate.</p>
+          <p>Outside work I enjoy gaming, reading manga, watching movies, trying to make games, and building or experimenting with IoT projects. I speak Filipino and English (B1 level). I am eager to learn, adaptable, and the kind of teammate who stays curious until the problem is solved. An employer gets someone who genuinely likes figuring things out, not just finishing tasks.</p>
+        </div>
+        <dl class="spec rv d2">
+          <div class="srow"><dt>Full name</dt><dd>Robin Ace C. Golez</dd></div>
+          <div class="srow"><dt>Address</dt><dd>119 ROTC Hunters C3, Brgy. Tatalon, Quezon City · 1113</dd></div>
+          <div class="srow"><dt>School</dt><dd>EARIST, Eulogio “Amang” Rodriguez Institute of Science &amp; Technology</dd></div>
+          <div class="srow"><dt>Course</dt><dd>Computer Engineering (BS CpE)</dd></div>
+          <div class="srow"><dt>Year</dt><dd>2023 – Present</dd></div>
+          <div class="srow"><dt>Languages</dt><dd>Filipino · English (B1)</dd></div>
+          <div class="srow"><dt>Goal</dt><dd>Networking · Network Engineer</dd></div>
+          <div class="srow"><dt>Interests</dt><dd>Gaming · Manga · Movies · IoT · Making games</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 04 RESUME -->
+    <section id="resume">
+      <div class="shead rv"><span class="snum">04</span><div><h2>Resume</h2><p class="sub">// OJT &amp; education, no prior work experience</p></div><span class="rule"></span></div>
+      <div class="resgrid">
+        <div class="timeline rv d1">
+          <article class="job">
+            <p class="when">OJT PLACEMENT · TECH SUPPORT</p><h3>OJT · Tech Support</h3>
+            <p class="where"><a href="https://people360.com.ph" target="_blank" rel="noopener">People360 Consulting Corporation</a> · 1141 EDSA, Brgy. Apolonio Samson / Balintawak, Quezon City, Metro Manila</p>
+            <ul><li>Manage the department database and keep records organised and up to date.</li><li>Answer calls and assist with inquiries professionally.</li><li>Prepare and maintain directories and Excel files.</li></ul>
+          </article>
+          <article class="job">
+            <p class="when">NOTE</p><h3>Building experience through OJT</h3>
+            <p class="where">Student, building experience through OJT, school research, and TESDA training.</p>
+            <ul><li>My OJT is a training placement, not employment.</li><li>See my published papers and research documentation in Work Samples.</li></ul>
+          </article>
+          <p style="margin-top:18px"><a class="btn ghost" href="assets/robin-ace-golez-resume.pdf" target="_blank" rel="noopener"><span>VIEW FULL RESUME (PDF) ↗</span></a></p>
+        </div>
+        <div class="rv d2">
+          <div class="sidebox"><h3>Contact <span>//</span></h3><div class="body">
+            <div class="contact-line"><span>NAME</span><b>Robin Ace C. Golez</b></div>
+            <div class="contact-line"><span>EMAIL</span><b>acegolez03@gmail.com</b></div>
+            <div class="contact-line"><span>PHONE</span><b>+63 910 005 2108</b></div>
+            <div class="contact-line"><span>CITY</span><b>Brgy. Tatalon, Quezon City · 1113</b></div>
+          </div></div>
+          <div class="sidebox"><h3>Education <span>//</span></h3><div class="body"><ul>
+            <li><b>College, Computer Engineering</b>, Eulogio “Amang” Rodriguez Institute of Science &amp; Technology, 2023 – Present</li>
+            <li><b>Senior High</b>, Arellano University, Juan Sumulong Campus, 2021 – 2023</li>
+            <li><b>High School</b>, Carlos L. Albert High School, 2016 – 2020</li>
+            <li><b>Elementary</b>, General Roxas Elementary School, 2010 – 2016</li>
+          </ul></div></div>
+          <div class="sidebox"><h3>Certificates <span>// on resume</span></h3><div class="body"><ul>
+            <li><b>Computer Systems Servicing NC II</b>, TESDA</li>
+            <li><b>Gas Metal Arc Welding (GMAW) NC II</b>, TESDA</li>
+            <li>Introduction to Computer Systems Servicing</li>
+            <li>Setting Up Computer Servers</li>
+            <li>Setting Up Computer Networks</li>
+            <li>Installing and Configuring Computer Systems</li>
+            <li>Maintaining Computer Systems and Networks</li>
+            <li>Arduino Programming</li>
+          </ul></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 SKILLS -->
+    <section id="skills">
+      <div class="shead rv"><span class="snum">05</span><div><h2>Marketable<br>Skills</h2><p class="sub">// rated honestly, 0–100</p></div><span class="rule"></span></div>
+      <div class="skgrid">
+        <div class="rv d1" id="skillBars"></div>
+        <div class="rv d2">
+          <h3 style="font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px">Also valued for</h3>
+          <div class="tags" id="tagCloud"></div>
+        </div>
+      </div>
+      <div class="sidebox techbox rv d1">
+        <h3>Technical Experience <span>// tools &amp; workflow</span></h3>
+        <div class="body" style="padding:0">
+          <div class="techgrid">
+            <div class="techgroup">
+              <h4>Editors, Terminals &amp; AI Coding Tools</h4>
+              <ul>
+                <li><b>AI-Native Editors &amp; Agents:</b> build with AI assistance, then check, test and finish the work myself.
+                  <span class="aichips">
+                    <span class="aitool"><span class="aicon"><img src="assets/icons/openai.svg" alt="ChatGPT logo"></span>ChatGPT</span>
+                    <span class="aitool"><span class="aicon"><img src="assets/icons/claude.svg" alt="Claude logo"></span>Claude</span>
+                    <span class="aitool"><span class="aicon"><img src="assets/icons/gemini.svg" alt="Gemini logo"></span>Gemini</span>
+                    <span class="aitool"><span class="aicon"><img src="assets/icons/antigravity.svg" alt="Antigravity logo"></span>Antigravity</span>
+                    <span class="aitool"><span class="aicon"><img src="assets/icons/vscode.svg" alt="VS Code logo"></span>VS Code</span>
+                  </span>
+                </li>
+                <li><b>Smart Terminals:</b> running commands, setting up projects, checking files, ports and processes.</li>
+                <li><b>VS Code Essentials:</b> <span class="ti"><img src="assets/icons/vscode.svg" alt=""></span>VS Code with <span class="ti"><img src="assets/icons/git.svg" alt=""></span>Git, <span class="ti"><img src="assets/icons/docker.svg" alt=""></span>Docker, <span class="ti"><img src="assets/icons/eslint.svg" alt=""></span>ESLint, <span class="ti"><img src="assets/icons/prettier.svg" alt=""></span>Prettier, <span class="ti"><img src="assets/icons/playwright.svg" alt=""></span>Playwright and Thunder Client for building and testing projects.</li>
+              </ul>
+            </div>
+            <div class="techgroup">
+              <h4>Backend, Hosting &amp; Deployment</h4>
+              <ul>
+                <li><b>Hosting &amp; PaaS:</b> <span class="ti"><img src="assets/icons/vercel.svg" alt=""></span>Vercel and <span class="ti"><img src="assets/icons/github.svg" alt=""></span>GitHub for publishing projects and portfolios. Learning VPS and self-hosted options for servers.</li>
+                <li><b>Databases &amp; Auth:</b> <span class="ti"><img src="assets/icons/supabase.svg" alt=""></span>Supabase with <span class="ti"><img src="assets/icons/postgresql.svg" alt=""></span>PostgreSQL for app data and sign-in. <span class="ti"><img src="assets/icons/sqlite.svg" alt=""></span>SQLite or local files for small prototypes and tools.</li>
+                <li><b>Containers &amp; CI/CD:</b> <span class="ti"><img src="assets/icons/docker.svg" alt=""></span>Docker basics and <span class="ti"><img src="assets/icons/githubactions.svg" alt=""></span>GitHub Actions for repeatable project setup and checks.</li>
+              </ul>
+            </div>
+            <div class="techgroup">
+              <h4>Scripting, Automation &amp; Hardware</h4>
+              <ul>
+                <li><b>Scripting &amp; Automation:</b> <span class="ti"><img src="assets/icons/python.svg" alt=""></span>Python for school and research tasks, <span class="ti"><img src="assets/icons/gnubash.svg" alt=""></span>Bash for terminal work, and <span class="ti"><img src="assets/icons/microsoftexcel.svg" alt=""></span>Microsoft Excel files for organised records and directories.</li>
+                <li><b>Hardware &amp; Embedded:</b> <span class="ti"><img src="assets/icons/arduino.svg" alt=""></span>Arduino programming, IoT sensors and serial checks from my smart clothesline and solar tracking research.</li>
+                <li><b>Computer Systems &amp; Networks:</b> hardware servicing, installing and configuring systems, setting up servers and networks, and troubleshooting. TESDA NC II in Computer Systems Servicing.</li>
+                <li><b>Game Development (learning):</b> <span class="ti"><img src="assets/icons/retrodiffusion.svg" alt=""></span>Retro Diffusion, <span class="ti"><img src="assets/icons/pixellab.png" alt=""></span>PixelLab and <span class="ti"><img src="assets/icons/aseprite.png" alt=""></span>Aseprite for pixel art, graphics and assets in my own game projects.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 ACCOMPLISHMENTS -->
+    <section id="accomplishments">
+      <div class="shead rv"><span class="snum">06</span><div><h2>Professional<br>Accomplishments</h2><p class="sub">// results, not duties</p></div><span class="rule"></span></div>
+      <div class="accgrid" id="accGrid"></div>
+      <button type="button" class="admin-add admin-only" data-add="accomplishment">+ ADD ACCOMPLISHMENT</button>
+      <p class="admin-hint admin-only">// Admin only, visitors never see this button. Items you add here are saved in this browser on this device.</p>
+    </section>
+
+    <!-- 07 WORK SAMPLES -->
+    <section id="samples">
+      <div class="shead rv"><span class="snum">07</span><div><h2>Work<br>Samples</h2><p class="sub">// click any card to view · PDFs &amp; photos open inside this page</p></div><span class="rule"></span></div>
+
+      <button type="button" class="admin-add admin-only" data-add="sample">+ ADD WORK SAMPLE / DOCUMENT</button>
+      <p class="admin-hint admin-only">// Admin only, visitors never see this button. Add a PDF, photo, video, or paste a link (Canva, Drive, etc.). Saved in this browser on this device.</p>
+
+      <div class="filters rv" id="filters">
+        <button class="fbtn" data-f="all" aria-pressed="true">ALL</button>
+        <button class="fbtn" data-f="pdf" aria-pressed="false">PDF / DOCS</button>
+        <button class="fbtn" data-f="image" aria-pressed="false">PHOTOS</button>
+      </div>
+      <div class="samples" id="sampleGrid"></div>
+    </section>
+
+    <!-- 08 CREDENTIALS -->
+    <section id="credentials">
+      <div class="shead rv"><span class="snum">08</span><div><h2>Transcripts, Degrees,<br>Licenses &amp; Certifications</h2><p class="sub">// official documents, click VIEW to open</p></div><span class="rule"></span></div>
+      <div class="cred rv d1" id="credList"></div>
+      <button type="button" class="admin-add admin-only" data-add="credential">+ ADD DOCUMENT / CERTIFICATE</button>
+      <p class="admin-hint admin-only">// Admin only, visitors never see this button. Add your diploma, TOR, licenses, and certificates here. Saved in this browser on this device.</p>
+    </section>
+  </main>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="fname">Robin Ace Golez_</p>
+      <p class="fmono" style="margin-top:14px">acegolez03@gmail.com · +63 910 005 2108 · Brgy. Tatalon, Quezon City<br><a class="ghlink" href="https://github.com/trulynotLuci" target="_blank" rel="noopener">GitHub: github.com/trulynotLuci ↗</a><br>© 2026 · Career Portfolio · Built to be printed, linked, and shared.</p>
+    </div>
+    <button id="toTop">↑ BACK TO TOP</button>
+  </div>
+</footer>
+
+<div id="adminManageWrap" class="admin-only" style="margin:0 auto;max-width:1100px;padding:0 20px 40px">
+  <div id="adminManage" style="border:1px solid #26384a;padding:18px;background:#0b1118">
+    <p style="font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:#22d3ee;margin-bottom:12px">// YOUR ADDED ITEMS, owner view only · DELETE removes the item from this browser</p>
+    <div id="adminManageList" style="font-family:var(--mono);font-size:12px;color:var(--muted);line-height:2">No items added yet.</div>
+  </div>
+</div>
+
+<button type="button" id="adminLock" aria-label="Owner admin login" title="Owner admin">ADMIN</button>
+
+<!-- ================= ADMIN LOGIN (owner only) ================= -->
+<div class="lb" id="adminLogin" role="dialog" aria-modal="true" aria-label="Admin login">
+  <div class="lb-bg" data-close="adminLogin"></div>
+  <div class="lb-card admin-card">
+    <div class="lb-head"><div><p class="lt">OWNER ONLY</p><h3 id="admLoginTitle">Admin login</h3></div><button class="lb-close" data-close="adminLogin" aria-label="Close">✕</button></div>
+    <div class="lb-body" style="padding:22px">
+      <p id="admLoginHelp" style="color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:16px">Enter your admin password. Only you see the “add” buttons in Accomplishments, Work Samples, and Credentials.</p>
+      <div class="afield"><label for="admPass">PASSWORD</label><input type="password" id="admPass" autocomplete="current-password"></div>
+      <div class="afield" id="admPass2Wrap" style="display:none"><label for="admPass2">CONFIRM PASSWORD</label><input type="password" id="admPass2" autocomplete="new-password"></div>
+      <p class="admin-msg" id="admMsg"></p>
+      <div class="admin-actions"><button type="button" class="btn sm" id="admLoginBtn"><span>UNLOCK ADMIN →</span></button><button type="button" class="btn sm ghost" data-close="adminLogin"><span>CANCEL</span></button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADMIN ADD FORM (owner only) ================= -->
+<div class="lb" id="adminForm" role="dialog" aria-modal="true" aria-label="Add item">
+  <div class="lb-bg" data-close="adminForm"></div>
+  <div class="lb-card admin-card">
+    <div class="lb-head"><div><p class="lt">ADMIN · NEW ENTRY</p><h3 id="admFormTitle">Add item</h3></div><button class="lb-close" data-close="adminForm" aria-label="Close">✕</button></div>
+    <div class="lb-body" style="padding:22px">
+      <div class="afield"><label for="afTitle">TITLE *</label><input type="text" id="afTitle" placeholder="e.g. Diploma, OJT Activity Photo, Certificate of Participation"></div>
+      <div class="afield"><label for="afDesc">DESCRIPTION</label><textarea id="afDesc" placeholder="Short note shown under the title"></textarea></div>
+      <div class="afield"><label for="afExtra" id="afExtraLabel">EXTRA (YEAR / CATEGORY)</label><input type="text" id="afExtra" placeholder="e.g. 2025 · School / 100% metric"></div>
+      <div class="afield"><label for="afFile">FILE, PDF, PHOTO, VIDEO OR DOCUMENT</label><input type="file" id="afFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp,.mp4,.webm,.mov,image/*,video/*,application/pdf"></div>
+      <div class="afield"><label for="afLink">…OR PASTE A LINK (Canva, Drive, video, etc.)</label><input type="url" id="afLink" placeholder="https://…"></div>
+      <p class="admin-msg" id="afMsg"></p>
+      <div class="admin-actions"><button type="button" class="btn sm" id="afSave"><span>SAVE →</span></button><button type="button" class="btn sm ghost" data-close="adminForm"><span>CANCEL</span></button></div>
+      <p style="font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7;margin-top:16px">// Saved in this browser on this device. To show a file to other people on other devices, also keep a copy in the assets/ folder (see ADD-YOUR-FILES.md).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="File viewer">
+  <div class="lb-bg" id="lbBg"></div>
+  <div class="lb-card">
+    <div class="lb-head">
+      <div><p class="lt" id="lbKind">FILE</p><h3 id="lbTitle">-</h3></div>
+      <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+    </div>
+    <div class="lb-body" id="lbBody"></div>
+    <div class="lb-foot"><p id="lbDesc"></p><a class="lb-open-ext" id="lbExt" href="#" target="_blank" rel="noopener">OPEN ORIGINAL ↗</a></div>
+  </div>
+</div>
+
+<script>
+/* ================================================================
+   ✎ EDIT ME, your name, roles, skills, samples & documents live here.
+   To add a real file: save it in assets/samples/ (or assets/credentials/)
+   then add ONE line to FILES / CREDENTIALS below.
+   Types: "pdf" | "image" | "video" | "link" | "doc"
+================================================================ */
+const PROFILE = {
+  roles: ["Computer Engineering student","OJT Tech Support","TESDA NC II holder","detail-oriented worker"]
+};
+
+const SKILLS = [ /* name, level 0-100. Honest levels from resume and OJT tasks. */
+  ["Networking & Server Setup", 70],
+  ["Troubleshooting", 72],["Programming", 65],
+  ["Database & Excel Files", 70],
+  ["Call Handling & Communication", 75]
+];
+const SOFT = ["Management Skills","Creativity","Problem-Solving","Attention to Detail","Communication Skills","Willingness to Learn","Teamwork & Collaboration"];
+
+const ACCOMPLISHMENTS = [ /* title, where, description, metric */
+  ["Published in IJRSI (Jan 2026)","International Journal of Research and Scientific Innovation","Mechatronics of Energy: Automated, Foldable Dual-Axis Solar Tracking System for Enhanced Photovoltaic Back-Up Power, Vol. XIII Issue I, pp. 332–346.","IJRSI · 2026"],
+  ["Published in IJRSI (June 2026)","International Journal of Research and Scientific Innovation","Design of a Secure and Scalable Internet Café Network System, Vol. XIII Issue VI, pp. 5093–5101. DOI: 10.51244/IJRSI.2026.1306000378.","IJRSI · 2026"],
+  ["Earned two TESDA National Certificates","TESDA","Gas Metal Arc Welding (GMAW) NC II (2022) and Computer Systems Servicing NC II (2026), certificate images in §08.","2× NC II"],
+  ["OJT Tech Support","OJT training placement","Helping with database work, answering calls, and preparing directories and Excel files during OJT training. This is training experience, not prior employment.","OJT · CURRENT"]
+];
+
+/* ---- WORK SAMPLES: one line per file ----
+   type: pdf | image | video | link | doc
+   src:  assets/samples/your-file.pdf   (or https:// link for "link") */
+const FILES = [
+  {t:"Design of a Secure and Scalable Internet Café Network System", cat:"Published Paper · IJRSI", d:"International Journal of Research and Scientific Innovation (IJRSI), Vol. XIII Issue VI, June 2026, pp. 5093–5101 · DOI: 10.51244/IJRSI.2026.1306000378 · With Jefferson V. Dacpano, Roilan I. Lagunero, Joshua Philip U. Pascual, Arjay P. Satorre, Mark Anthony A. Zamora & Engr. Minerva C. Zoleta", year:"2026", src:"assets/samples/published-internet-cafe-network-system.pdf", thumb:"assets/samples/published-internet-cafe-network-system-preview.jpg", type:"pdf"},
+  {t:"Mechatronics of Energy: Development and Performance of an Automated, Foldable Dual-Axis Solar Tracking System for Enhanced Photovoltaic Back-Up Power", cat:"Published Paper · IJRSI", d:"International Journal of Research and Scientific Innovation (IJRSI), Vol. XIII Issue I, January 2026, pp. 332–346 · With John Laurence F. Fabrero, Jefferson V. Dacpano, Joshua Philip U. Pascual, Mark Daniel A. Tomale & Engr. Bernard C. Fabro", year:"2026", src:"assets/samples/published-mechatronics-solar-tracking.pdf", thumb:"assets/samples/published-mechatronics-solar-tracking-preview.jpg", type:"pdf"},
+  {t:"IoT-Based Smart Clothesline using Rack-and-Pinion Kinematics and Pre-Emptive Weather API Integration", cat:"Research Documentation", d:"Final documentation, Feedback and Control System, BS CpE 4A, Eulogio 'Amang' Rodriguez Institute of Science and Technology. With Art Julian D. Abrera, Ardhey S. De Ocampo, Shane Kian G. Murillo, Kiervin N. Guillena & Mark Daniel A. Tomale.", year:"CpE 4A", src:"assets/samples/iot-based-smart-clothesline.pdf", thumb:"assets/samples/iot-based-smart-clothesline-preview.jpg", type:"pdf"},
+  {t:"SAMA: An Embedded Task-Manager-Style Autonomous PSRAM Controller for Memory-Constrained Laptops", cat:"Research Documentation", d:"Documentation, CPE 4A. With Kiervin Guillena, Alfred Francisco & Xandreah De Guzman Macaday. Submitted to Ador Utulo.", year:"CpE 4A", src:"assets/samples/sama-psram-controller.pdf", thumb:"assets/samples/sama-psram-controller-preview.jpg", type:"pdf"},
+];
+
+/* ---- CREDENTIALS: one line per document ---- */
+const CREDENTIALS = [
+  {t:"Gas Metal Arc Welding (GMAW) NC II", meta:"TESDA · National Certificate II · Certificate No. 22131402108050", d:"Issued on October 04, 2022 · Valid until October 03, 2027 · ULI No. GRC-04-097-13088-001", src:"assets/credentials/tesda-gmaw-nc2-robin-ace-golez.jpg", thumb:"assets/credentials/tesda-gmaw-nc2-robin-ace-golez.jpg", type:"image"},
+  {t:"Computer Systems Servicing NC II", meta:"TESDA · National Certificate II · Certificate No. 26130602034895", d:"Issued on June 01, 2026 · Valid until May 31, 2031 · ULI No. GRC-04-097-13088-001", src:"assets/credentials/tesda-computer-systems-servicing-nc2-robin-ace-golez.jpg", thumb:"assets/credentials/tesda-computer-systems-servicing-nc2-robin-ace-golez.jpg", type:"image"},
+  {t:"Introduction to Computer Systems Servicing", meta:"TESDA Online Program · Certificate of Completion · Code M1ajOmJ2Aj · Listed on resume as Computer Hardware Basics", d:"Completed on April 10, 2026.", src:"assets/credentials/introduction-to-computer-systems-servicing.pdf", thumb:"assets/credentials/introduction-to-computer-systems-servicing-preview.jpg", type:"pdf"},
+  {t:"Setting Up Computer Servers", meta:"TESDA Online Program · Certificate of Completion · Code Lqs0PWNB67", d:"Completed on April 21, 2026.", src:"assets/credentials/setting-up-computer-servers.pdf", thumb:"assets/credentials/setting-up-computer-servers-preview.jpg", type:"pdf"},
+  {t:"Setting Up Computer Networks", meta:"TESDA Online Program · Certificate of Completion · Code MHrsfIQ17L", d:"Completed on May 10, 2026.", src:"assets/credentials/setting-up-computer-networks.pdf", thumb:"assets/credentials/setting-up-computer-networks-preview.jpg", type:"pdf"},
+  {t:"Installing and Configuring Computer Systems", meta:"TESDA Online Program · Certificate of Completion · Code wKByfFX5DD", d:"Completed on May 10, 2026.", src:"assets/credentials/installing-and-configuring-computer-systems.pdf", thumb:"assets/credentials/installing-and-configuring-computer-systems-preview.jpg", type:"pdf"},
+  {t:"Maintaining Computer Systems and Networks", meta:"TESDA Online Program · Certificate of Completion · Code JLHyFujDJy", d:"Completed on May 10, 2026.", src:"assets/credentials/maintaining-computer-systems-and-networks.pdf", thumb:"assets/credentials/maintaining-computer-systems-and-networks-preview.jpg", type:"pdf"},
+  {t:"Arduino Programming", meta:"Listed on resume", d:"Listed on my resume; no image added yet."},
+];
+/* ================================================================ END OF EDIT AREA ================================================================ */
+
+/* ---------- helpers ---------- */
+const $ = (s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const extOf = src => (src.split("?")[0].split(".").pop()||"").toUpperCase().slice(0,4);
+function inferType(f){
+  if(f.type==="link"||/^https?:/i.test(f.src)) return "link";
+  if(["pdf","image","video","doc"].includes(f.type)) return f.type;
+  const e=(f.src.split("?")[0].split(".").pop()||"").toLowerCase();
+  if(e==="pdf")return "pdf"; if(["jpg","jpeg","png","webp","gif","avif"].includes(e))return "image";
+  if(["mp4","webm","mov"].includes(e))return "video"; return "doc";
+}
+
+/* ---------- ticker ---------- */
+(function(){
+  const items=["CAREER SUMMARY","MISSION","BIOGRAPHY","RESUME","MARKETABLE SKILLS","ACCOMPLISHMENTS","WORK SAMPLES","CREDENTIALS"];
+  const seq=items.map(i=>`<span>${i} ◆</span>`).join("");
+  $("#ticker").innerHTML=seq+seq;
+})();
+
+/* ---------- typed roles ---------- */
+(function(){
+  const el=$("#typed"); let ri=0,ci=0,del=false;
+  function tick(){
+    const word=PROFILE.roles[ri];
+    el.textContent=word.slice(0,ci);
+    if(!del){ ci++; if(ci>word.length){del=true; setTimeout(tick,1600); return;} setTimeout(tick,65); }
+    else{ ci--; if(ci===0){del=false; ri=(ri+1)%PROFILE.roles.length;} setTimeout(tick,32); }
+  } tick();
+})();
+
+/* ---------- hero glow follows mouse ---------- */
+(function(){
+  const hero=$(".hero"), glow=$("#glow");
+  hero.addEventListener("mousemove",e=>{
+    const r=hero.getBoundingClientRect();
+    glow.style.left=(e.clientX-r.left)+"px"; glow.style.top=(e.clientY-r.top)+"px";
+  });
+})();
+
+/* ---------- counters ---------- */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; const el=e.target,target=+el.dataset.count,t0=performance.now();
+    (function step(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(t0);
+    io.unobserve(el);
+  }),{threshold:.4});
+  $$("[data-count]").forEach(el=>io.observe(el));
+})();
+
+/* ---------- reveal on scroll ---------- */
+const ioReveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ioReveal.unobserve(e.target);}}),{threshold:.12});
+$$(".rv").forEach(el=>ioReveal.observe(el));
+
+/* ---------- skill bars animate width when skills section seen ---------- */
+const ioBars=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.body.classList.add("inview-done");ioBars.disconnect();}}),{threshold:.25});
+
+/* ---------- render skills / tools / tags / accomplishments ---------- */
+$("#skillBars").innerHTML=SKILLS.map(([n,v])=>`
+  <div class="skill"><div class="skill-top"><span>${n}</span><output>${v}/100</output></div>
+  <div class="bar"><i style="--w:${v}%"></i></div></div>`).join("");
+ioBars.observe($("#skillBars"));
+$("#tagCloud").innerHTML=SOFT.map(s=>`<span class="tag">${s}</span>`).join("");
+$("#accGrid").innerHTML=ACCOMPLISHMENTS.map(([t,w,d,m],i)=>`
+  <article class="acc rv d${(i%2)+1}"><span class="ai">ACC_0${i+1} // ACHIEVEMENT</span><h3>${t}</h3>
+  <p><b style="font-family:var(--mono);font-size:12px">${w}</b><br>${d}</p><span class="metric2">${m}</span></article>`).join("");
+$$("#accGrid .rv").forEach(el=>ioReveal.observe(el));
+
+/* ---------- work samples ---------- */
+const allFiles=[...FILES];
+let curFilter="all";
+function thumbHTML(f,type){
+  if(type==="image") return `<img src="${f.src}" alt="${f.t}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=docprev><div class=dl></div></div>'">`;
+  if((type==="pdf"||type==="doc")&&f.thumb) return `<img class="pdfprev" src="${f.thumb}" alt="${f.t}" loading="lazy" onerror="this.parentNode.innerHTML='<div class=docprev><div class=dl></div><div class=dl></div><div class=dl></div><div class=dl></div></div>'">`;
+  if(type==="pdf"||type==="doc") return `<div class="docprev"><div class="dl a"></div><div class="dl b"></div><div class="dl c"></div><div class="dl d"></div></div>`;
+  if(type==="link") return `<div class="linkprev">🔗 ${f.src.replace(/^https?:\/\//,"").slice(0,42)}</div>`;
+  return `<div class="linkprev">▶ VIDEO FILE</div>`;
+}
+function renderSamples(filter="all"){
+  curFilter=filter;
+  const list=allFiles.filter(f=>filter==="all"||inferType(f)===filter||(filter==="pdf"&&inferType(f)==="doc"));
+  $("#sampleGrid").innerHTML=list.length?list.map(f=>{
+    const type=inferType(f);
+    return `<button class="sample ${f._new?"new":""}" data-src="${f.src}" data-type="${type}" data-thumb="${f.thumb||""}" data-title="${f.t.replace(/"/g,"&quot;")}" data-desc="${(f.d||"").replace(/"/g,"&quot;")}" aria-label="View ${f.t}">
+      <span class="thumb">${thumbHTML(f,type)}<span class="kind ${type}">${type==="pdf"?"PDF":type==="image"?"PHOTO":type.toUpperCase()}</span><span class="arrow">↗</span></span>
+      <span class="smeta"><span class="cat">${f.cat||"Work sample"}${f._new?" · NEW (PREVIEW)":""}</span><h3>${f.t}</h3><p>${f.d||""}</p><span class="yr">${f.year||""}</span></span>
+    </button>`;
+  }).join(""):`<div class="empty">// NO WORK SAMPLES YET, the owner can add files with the ADMIN button above.</div>`;
+  $$("#sampleGrid .sample").forEach(c=>c.addEventListener("click",()=>openLB(c.dataset)));
+}
+renderSamples();
+$$("#filters .fbtn").forEach(b=>b.addEventListener("click",()=>{
+  $$("#filters .fbtn").forEach(x=>x.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true"); renderSamples(b.dataset.f);
+}));
+
+/* ---------- (public drag-drop removed, adding files is admin-only, see ADMIN script below) ---------- */
+
+/* ---------- credentials ---------- */
+$("#credList").innerHTML=CREDENTIALS.length?CREDENTIALS.map((c,i)=>{
+  const type=c.src?inferType(c):"doc";
+  const thumb=c.thumb||(type==="image"?c.src:"");
+  return `<div class="credrow${thumb?" hasthumb":""}">
+    ${thumb?`<img class="cthumb" src="${thumb}" alt="${c.t.replace(/"/g,"&quot;")}" loading="lazy" onerror="this.style.display='none'">`:`<span class="ci ${type}">${type==="pdf"?"PDF":type==="image"?"IMG":type==="link"?"URL":"DOC"}</span>`}
+    <div><h3>${c.t}</h3><p>${c.meta||""} · ${c.d}</p></div>
+    ${c.src?`<button class="viewbtn" data-src="${c.src}" data-type="${type}" data-thumb="${c.thumb||""}" data-title="${c.t.replace(/"/g,"&quot;")}" data-desc="${c.d.replace(/"/g,"&quot;")}">VIEW ↗</button>`:`<span class="viewbtn" style="cursor:default;opacity:.7">ON RESUME</span>`}
+  </div>`;
+}).join(""):`<div class="credrow" id="credEmpty"><span class="ci doc">-</span><div><h3>No documents added yet</h3><p>Diploma, transcript, licenses and certificates will be listed here.</p></div></div>`;
+$$("#credList .viewbtn").forEach(b=>b.addEventListener("click",()=>openLB(b.dataset)));
+
+/* ---------- lightbox ---------- */
+const lb=$("#lightbox"), lbBody=$("#lbBody"), lbExt=$("#lbExt");
+function openLB({src,type,title,desc,thumb}){
+  $("#lbKind").textContent="FILE // "+type.toUpperCase()+" · "+extOf(src);
+  $("#lbTitle").textContent=title; $("#lbDesc").textContent=desc||"";
+  lbExt.href=src; lbExt.style.display="inline-block";
+  lbBody.innerHTML="";
+  if(type==="link"){ lbBody.innerHTML=`<div style="padding:60px 24px;text-align:center"><p class="mono" style="word-break:break-all">${src}</p><p style="color:var(--muted)">This is an external link, use OPEN ORIGINAL below.</p></div>`; }
+  else if(type==="pdf"||type==="doc"){
+    if(thumb){
+      const im=document.createElement("img"); im.src=thumb; im.alt=title+" (first page preview)";
+      im.onerror=()=>{lbBody.innerHTML=`<div style="padding:50px;text-align:center"><p><b>Preview image not found.</b></p><p style="color:var(--muted)">Use OPEN ORIGINAL below to open the full file.</p></div>`;};
+      lbBody.appendChild(im);
+      $("#lbDesc").textContent=(desc||"")+" First page preview, use OPEN ORIGINAL for the full PDF.";
+    } else {
+      const fr=document.createElement("iframe"); fr.src=src; fr.title=title;
+      fr.onerror=()=>{lbBody.innerHTML=`<div style="padding:50px;text-align:center"><p><b>Preview unavailable in this browser.</b></p><p style="color:var(--muted)">Use OPEN ORIGINAL below to download/view the file.</p></div>`;};
+      lbBody.appendChild(fr);
+    }
+  }
+  else if(type==="image"){ const im=document.createElement("img"); im.src=src; im.alt=title;
+    im.onerror=()=>{lbBody.innerHTML=`<div style="padding:50px;text-align:center"><p><b>Image not found yet.</b></p><p style="color:var(--muted)">Add the file at <span class="mono">${src}</span>, use OPEN ORIGINAL to try loading it directly.</p></div>`;};
+    lbBody.appendChild(im); }
+  else if(type==="video"){ const v=document.createElement("video"); v.src=src; v.controls=true; v.autoplay=true; lbBody.appendChild(v); }
+  lb.classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeLB(){ lb.classList.remove("open"); lbBody.innerHTML=""; document.body.style.overflow=""; }
+$("#lbClose").addEventListener("click",closeLB);
+$("#lbBg").addEventListener("click",closeLB);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLB();});
+
+/* ---------- scroll progress + sidebar active ---------- */
+addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  $("#progress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+},{passive:true});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ $$("#sideNav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)); }
+}),{rootMargin:"-40% 0px -55% 0px"});
+$$("main section[id]").forEach(s=>secIO.observe(s));
+$("#toTop").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+<script>
+/* ================= ADMIN (owner only) =================
+   Visitors never see the add buttons: they only appear after the owner
+   unlocks ADMIN (bottom-right). Password is set on first use and stored
+   only in this browser. Added items are stored in IndexedDB on this
+   device, so they reappear when the owner opens this page here. */
+(function(){
+  const lockBtn=$("#adminLock"), loginBox=$("#adminLogin"), formBox=$("#adminForm");
+  let currentSection="sample", storedItems=[];
+  const isOn=()=>sessionStorage.getItem("pf_admin_on")==="1";
+  const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function openBox(b){b.classList.add("open");document.body.style.overflow="hidden";}
+  function closeBox(b){b.classList.remove("open");if(!document.querySelector(".lb.open"))document.body.style.overflow="";}
+  $$("[data-close]").forEach(el=>el.addEventListener("click",()=>closeBox(document.getElementById(el.dataset.close))));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeBox(loginBox);closeBox(formBox);}});
+
+  /* ---------- password ---------- */
+  async function hashPw(pw){
+    try{const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+    catch(_){let h=5381;for(const c of pw)h=((h<<5)+h+c.charCodeAt(0))>>>0;return "x"+h;}
+  }
+  function setOn(on){
+    document.body.classList.toggle("admin-on",on);
+    lockBtn.textContent=on?"🔓 ADMIN · LOG OUT":"🔒 ADMIN";
+  }
+  function openLogin(){
+    const first=!localStorage.getItem("pf_admin_hash");
+    $("#admLoginTitle").textContent=first?"Create your admin password":"Admin login";
+    $("#admLoginHelp").textContent=first?"First time only: choose a password now (remember it). After this, only someone with this password sees the add buttons.":"Enter your admin password. Only you see the add buttons in Accomplishments, Work Samples, and Credentials.";
+    $("#admPass2Wrap").style.display=first?"":"none";
+    $("#admPass").value="";$("#admPass2").value="";$("#admMsg").textContent="";
+    openBox(loginBox);setTimeout(()=>$("#admPass").focus(),60);
+  }
+  async function tryLogin(){
+    const msg=$("#admMsg"),pw=$("#admPass").value,saved=localStorage.getItem("pf_admin_hash");
+    if(!saved){
+      if(pw.length<4){msg.textContent="// Use at least 4 characters.";return;}
+      if(pw!==$("#admPass2").value){msg.textContent="// Passwords do not match.";return;}
+      localStorage.setItem("pf_admin_hash",await hashPw(pw));
+    }else if(await hashPw(pw)!==saved){msg.textContent="// Wrong password.";return;}
+    sessionStorage.setItem("pf_admin_on","1");setOn(true);closeBox(loginBox);
+  }
+  $("#admLoginBtn").addEventListener("click",tryLogin);
+  $("#admPass").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+  $("#admPass2").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin();});
+  lockBtn.addEventListener("click",()=>{
+    if(isOn()){if(confirm("Log out of admin? The add buttons will hide again.")){sessionStorage.removeItem("pf_admin_on");setOn(false);}}
+    else openLogin();
+  });
+
+  /* ---------- storage (this browser, this device) ---------- */
+  function db(){return new Promise((res,rej)=>{const r=indexedDB.open("pf-portfolio",1);r.onupgradeneeded=()=>r.result.createObjectStore("items",{keyPath:"id",autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+  async function dbAdd(item){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("items","readwrite").objectStore("items").add(item);t.onsuccess=()=>res(t.result);t.onerror=()=>rej(t.error);});}
+  async function dbAll(){const d=await db();return new Promise((res,rej)=>{const q=d.transaction("items").objectStore("items").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error);});}
+  async function dbDel(id){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("items","readwrite").objectStore("items").delete(id);t.onsuccess=()=>res();t.onerror=()=>rej(t.error);});}
+
+  function fileType(file){
+    if(file.type==="application/pdf")return "pdf";
+    if(file.type.startsWith("image/"))return "image";
+    if(file.type.startsWith("video/"))return "video";
+    return "doc";
+  }
+  function viewBtn(src,type,title,desc){
+    const b=document.createElement("button");b.type="button";b.className="viewbtn";b.textContent="VIEW ↗";
+    b.addEventListener("click",()=>openLB({src,type,title,desc}));return b;
+  }
+  function applyItem(item){
+    const src=item.blob?URL.createObjectURL(item.blob):(item.src||"");
+    const type=item.type||"doc";
+    if(item.section==="accomplishment"){
+      const a=document.createElement("article");a.className="acc rv in";
+      const tag=document.createElement("span");tag.className="ai";tag.textContent="ACC_NEW // YOUR ENTRY";a.appendChild(tag);
+      const h=document.createElement("h3");h.textContent=item.t;a.appendChild(h);
+      const p=document.createElement("p");
+      if(item.extra){const b=document.createElement("b");b.style.cssText="font-family:var(--mono);font-size:12px";b.textContent=item.extra;p.appendChild(b);p.appendChild(document.createElement("br"));}
+      p.appendChild(document.createTextNode(item.d||""));a.appendChild(p);
+      if(src){const m=document.createElement("span");m.className="metric2 acctag";m.textContent="DOCUMENT ATTACHED";a.appendChild(m);a.appendChild(document.createElement("br"));a.appendChild(viewBtn(src,type,item.t,item.d||""));}
+      $("#accGrid").appendChild(a);
+    }else if(item.section==="credential"){
+      const empty=$("#credEmpty");if(empty)empty.remove();
+      const row=document.createElement("div");row.className="credrow";
+      const ci=document.createElement("span");ci.className="ci "+type;ci.textContent=type==="pdf"?"PDF":type==="image"?"IMG":type==="link"?"URL":"DOC";row.appendChild(ci);
+      const div=document.createElement("div");const h=document.createElement("h3");h.textContent=item.t;div.appendChild(h);
+      const p=document.createElement("p");p.textContent=[item.extra,item.d].filter(Boolean).join(" · ");div.appendChild(p);row.appendChild(div);
+      if(src)row.appendChild(viewBtn(src,type,item.t,item.d||""));
+      $("#credList").appendChild(row);
+    }else{ /* sample */
+      allFiles.unshift({t:esc(item.t),d:esc(item.d||""),type,src,cat:esc(item.extra||"My work"),year:"",_new:true,_adminId:item.id});
+      renderSamples(curFilter);
+    }
+  }
+  function buildManage(){
+    const box=$("#adminManageList");
+    if(!storedItems.length){box.textContent="No items added yet.";return;}
+    box.innerHTML="";
+    storedItems.forEach(it=>{
+      const line=document.createElement("div");
+      const s=document.createElement("span");s.textContent="["+it.section.toUpperCase()+"] "+it.t;line.appendChild(s);
+      const b=document.createElement("button");b.type="button";b.className="delbtn";b.textContent="DELETE";b.dataset.del=it.id;
+      line.appendChild(b);box.appendChild(line);
+    });
+  }
+  $("#adminManageList").addEventListener("click",async e=>{
+    const id=e.target.dataset&&e.target.dataset.del;if(!id)return;
+    if(!confirm("Delete this item? This removes it from this browser on this device."))return;
+    await dbDel(+id);location.reload();
+  });
+
+  /* ---------- add forms ---------- */
+  const labels={
+    accomplishment:["Add accomplishment","EXTRA, WHERE / METRIC / YEAR (OPTIONAL)"],
+    sample:["Add work sample","CATEGORY / YEAR"],
+    credential:["Add document","SCHOOL / TYPE / YEAR"]
+  };
+  $$("[data-add]").forEach(b=>b.addEventListener("click",()=>{
+    if(!isOn()){openLogin();return;}
+    currentSection=b.dataset.add;
+    $("#admFormTitle").textContent=labels[currentSection][0];
+    $("#afExtraLabel").textContent=labels[currentSection][1];
+    ["#afTitle","#afDesc","#afExtra","#afLink"].forEach(s=>$(s).value="");
+    $("#afFile").value="";$("#afMsg").textContent="";
+    openBox(formBox);setTimeout(()=>$("#afTitle").focus(),60);
+  }));
+  $("#afSave").addEventListener("click",async()=>{
+    const msg=$("#afMsg"),file=$("#afFile").files[0]||null;
+    let link=$("#afLink").value.trim();
+    const item={section:currentSection,t:$("#afTitle").value.trim(),d:$("#afDesc").value.trim(),extra:$("#afExtra").value.trim(),type:"doc",src:"",blob:file};
+    if(!item.t){msg.textContent="// Title is required.";return;}
+    if(file){item.type=fileType(file);}
+    else if(link){if(!/^https?:\/\//i.test(link))link="https://"+link;item.type="link";item.src=link;item.blob=null;}
+    else if(currentSection!=="accomplishment"){msg.textContent="// Choose a file or paste a link.";return;}
+    try{item.id=await dbAdd(item);}catch(err){msg.textContent="// Could not save in this browser: "+err.message;return;}
+    storedItems.push(item);applyItem(item);buildManage();closeBox(formBox);
+  });
+
+  /* ---------- init ---------- */
+  if(isOn())setOn(true);
+  dbAll().then(items=>{storedItems=items;items.forEach(applyItem);buildManage();}).catch(()=>{});
+})();
+</script>
+<script>
+/* theme toggle + accent colour, saved in this browser */
+(function(){
+  var root=document.documentElement,toggle=document.getElementById('themeToggle');
+  function syncTheme(){var dark=root.dataset.theme==='dark';if(toggle)toggle.textContent=dark?'☀ LIGHT':'☾ DARK';}
+  if(toggle)toggle.addEventListener('click',function(){var next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('rg-theme',next);}catch(e){}syncTheme();});
+  var sws=document.querySelectorAll('.sw[data-accent-val]');
+  function syncAccent(){sws.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.accentVal===root.dataset.accent));});}
+  sws.forEach(function(b){b.addEventListener('click',function(){root.dataset.accent=b.dataset.accentVal;try{localStorage.setItem('rg-accent',b.dataset.accentVal);}catch(e){}syncAccent();});});
+  syncTheme();syncAccent();
+})();
+</script>
+</body>
+</html>
