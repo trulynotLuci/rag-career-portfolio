@@ -106,7 +106,7 @@ nav.main a:hover{color:var(--accent)}
   -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 75%);
   animation:gridmove 14s linear infinite}
 @keyframes gridmove{to{background-position:0 64px,0 0}}
-#glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(200,240,49,.13),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%;transition:opacity .4s}
+#glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 17%,transparent),transparent 65%);transform:translate(-50%,-50%);left:50%;top:20%;transition:opacity .4s}
 .hero-in{position:relative;padding:84px 0 0}
 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--accent);display:flex;align-items:center;gap:12px}
 .kicker::after{content:"";height:1px;width:64px;background:var(--accent)}
@@ -175,7 +175,7 @@ section{padding:88px 0;border-bottom:1px solid var(--line);position:relative}
 .metric{padding:30px;border-bottom:1px solid var(--line)}
 @media(min-width:760px){.metric{border-bottom:0;border-right:1px solid var(--line)} .metric:last-child{border-right:0}}
 .metric .mv{font-family:var(--disp);font-size:2.2rem;font-weight:700;line-height:1}
-.metric .mv em{font-style:normal;color:var(--danger)}
+.metric .mv em{font-style:normal;color:var(--accent)}
 .metric p{font-size:14.5px;color:var(--muted);margin:10px 0 0}
 .sumcols{display:grid;gap:32px;margin-top:36px;align-items:start}
 @media(min-width:820px){.sumcols{grid-template-columns:1.3fr .7fr}}
@@ -373,8 +373,8 @@ footer .fmono{font-family:var(--mono);font-size:12px;line-height:2}
 .admin-only{display:none!important}
 body.admin-on .admin-only{display:inline-flex!important}
 body.admin-on p.admin-only,body.admin-on div.admin-only{display:block!important}
-.admin-add{font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:12px 20px;border:1px dashed var(--cyan,#22d3ee);color:var(--cyan,#22d3ee);background:rgba(34,211,238,.06);cursor:pointer;margin-top:18px;transition:.25s}
-.admin-add:hover{background:rgba(34,211,238,.18);transform:translateY(-2px)}
+.admin-add{font-family:var(--mono);font-size:12px;letter-spacing:.12em;padding:12px 20px;border:1px dashed var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);cursor:pointer;margin-top:18px;transition:.25s}
+.admin-add:hover{background:color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-2px)}
 .admin-hint{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px;max-width:640px}
 #adminLock{position:fixed;right:10px;bottom:10px;z-index:60;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid #2b3a4a;background:#0b1118;color:#5b7186;cursor:pointer;opacity:.16;font-size:0;line-height:1;transition:.25s}
 #adminLock::after{content:"⚙";font-size:14px}
@@ -388,7 +388,7 @@ body.admin-on #adminLock::after{content:none}
 .afield input[type=text],.afield input[type=url],.afield input[type=password],.afield textarea{width:100%;background:#0b1118;border:1px solid #22303f;color:#e8f0f6;padding:11px 12px;font-family:var(--mono);font-size:13px;box-sizing:border-box}
 .afield textarea{min-height:84px;resize:vertical}
 .afield input[type=file]{color:var(--muted);font-family:var(--mono);font-size:12px;width:100%}
-.afield input:focus,.afield textarea:focus{outline:none;border-color:#22d3ee}
+.afield input:focus,.afield textarea:focus{outline:none;border-color:var(--accent)}
 .admin-msg{font-family:var(--mono);font-size:12px;color:#f87171;min-height:16px;margin:6px 0 12px}
 .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .delbtn{font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:7px 10px;border:1px solid #5b2b2b;background:transparent;color:#f87171;cursor:pointer;margin-left:8px}
