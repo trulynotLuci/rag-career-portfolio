@@ -1,2 +1,4 @@
 .hormachuelos/
 .vercel/
+.vercel
+.env*
